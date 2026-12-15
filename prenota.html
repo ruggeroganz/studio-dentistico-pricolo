@@ -207,6 +207,8 @@ p{max-width:62ch}
 .grid.team{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.grid.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid.team{grid-template-columns:1fr}}
+/* Team su desktop: 4 medici in prima riga, staff centrato in seconda (8 colonne, ogni card ne occupa 2; la quinta card apre la seconda riga) */
+@media(min-width:1024px){.grid.team{grid-template-columns:repeat(8,minmax(0,1fr))}.grid.team>.person{grid-column:span 2}.grid.team>.person:nth-child(5){grid-column:2/span 2}}
 .person{background:transparent;border:1px solid transparent;border-radius:calc(var(--r) + 6px);padding:10px;transition:background .35s,box-shadow .35s,transform .35s,border-color .35s}
 .person-btn{all:unset;display:block;width:100%;cursor:pointer;border-radius:var(--r)}
 .person-btn:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
@@ -234,7 +236,6 @@ p{max-width:62ch}
 .marquee .treat:hover{border-color:var(--sky);transform:translateY(-6px);box-shadow:0 24px 44px -24px rgba(14,42,71,.4);background:linear-gradient(180deg,#fff,#f3f9ff)}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee .tlist{animation:none}}
-
 </style>
 <!-- STYLE:END -->
 </head>
@@ -399,7 +400,6 @@ p{max-width:62ch}
   // Anno nel footer
   document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent=new Date().getFullYear(); });
 })();
-
 </script>
 <!-- SCRIPT:END -->
 </body>
